@@ -215,6 +215,91 @@ El procedimiento completo y las evidencias se encuentran en:
 
 ## Plantilla Linux y despliegue
 
+Para desplegar las máquinas del laboratorio se ha creado una plantilla Linux basada en Debian 12 Standard (AMD64), ejecutada como contenedor LXC no privilegiado. Se ha elegido un contenedor en lugar de una máquina virtual completa por su bajo consumo de recursos, ya que el equipo físico dispone de solamente 8 GB de RAM y esa memoria debe repartirse con el propio Proxmox.
+
+La plantilla se ha creado con las siguientes características:
+
+<table>
+  <thead>
+    <tr>
+      <th>Característica</th>
+      <th>Configuración</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Identificador y nombre</td>
+      <td>900 - plantilla-debian</td>
+    </tr>
+    <tr>
+      <td>Sistema operativo</td>
+      <td>Debian 12 Standard (AMD64)</td>
+    </tr>
+    <tr>
+      <td>Tipo</td>
+      <td>Contenedor LXC no privilegiado</td>
+    </tr>
+    <tr>
+      <td>Recursos</td>
+      <td>1 núcleo, 512 MB de RAM, 512 MB de swap y 8 GB de disco (local-lvm)</td>
+    </tr>
+    <tr>
+      <td>Red</td>
+      <td>vmbr1, con la IP temporal 192.168.56.50/24</td>
+    </tr>
+  </tbody>
+</table>
+
+### Salida a Internet de la red interna
+
+Al probar la conectividad del contenedor se comprobó que se comunicaba con Proxmox (192.168.56.10), pero no tenía salida a Internet. La causa era que el nodo no actuaba como router entre vmbr1 y vmbr0: el reenvío IPv4 estaba desactivado y no existía ninguna regla NAT.
+
+Se resolvió activando `net.ipv4.ip_forward` de forma permanente y añadiendo reglas de `FORWARD` y `MASQUERADE` en el nodo, guardadas con `iptables-persistent`. De esta forma, los contenedores de la red 192.168.56.0/24 salen a Internet a través de vmbr0 sin cambiar el direccionamiento del diseño de red.
+
+### Configuración de la plantilla
+
+Se actualizó el sistema con `apt update` y `apt full-upgrade` y se instalaron los paquetes `openssh-server`, `sudo`, `curl`, `vim`, `nano`, `rsync`, `acl` y `ca-certificates`. Se creó el usuario administrativo `adminlab`, perteneciente al grupo `sudo`, para no trabajar habitualmente como root, y se activó el servicio SSH.
+
+La zona horaria Europe/Madrid se configuró manualmente mediante un enlace simbólico en `/etc/localtime`, ya que `timedatectl` no funciona en contenedores LXC no privilegiados (el servicio `systemd-timedated` no puede activarse y la orden agota el tiempo de espera).
+
+### Preparación y clonado
+
+Antes de convertir el contenedor en plantilla se vació el identificador de máquina, se eliminaron las claves de host SSH, la caché de paquetes, los registros y los historiales de terminal. Así, cada clon genera su propia identidad y sus propias claves SSH.
+
+A partir de la plantilla se han creado dos clones completos:
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Dirección IP</th>
+      <th>RAM</th>
+      <th>Función</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>901</td>
+      <td>srv-aso</td>
+      <td>192.168.56.24/24</td>
+      <td>1024 MB</td>
+      <td>Servidor de servicios ASO</td>
+    </tr>
+    <tr>
+      <td>902</td>
+      <td>cli-linux</td>
+      <td>192.168.56.34/24</td>
+      <td>512 MB</td>
+      <td>Cliente de pruebas</td>
+    </tr>
+  </tbody>
+</table>
+
+Ambos contenedores utilizan vmbr1 y la puerta de enlace 192.168.56.10. Se comprobó que cada clon tiene su propio nombre de host, dirección IP, identificador de máquina y claves SSH, y que se puede acceder a ellos por SSH con el usuario `adminlab`.
+
+El procedimiento completo y las evidencias se encuentran en:
+[Plantilla](04-plantilla-linux.md) y [VMs/LXC](05-vms-lxc.md)
 [Plantilla](04-plantilla-linux.md) y [VMs/LXC](05-vms-lxc.md)
 
 ## Servicio ASO

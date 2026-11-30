@@ -27,6 +27,50 @@ EVIDENCIAS INSTALACION PROXMOX (SESION 05/06)
 <img width="1920" height="1080" alt="Screenshot_20261117_083011" src="https://github.com/user-attachments/assets/8a38b3ff-a309-4ba8-bf28-ddc7f1fbfc97" />
 
 <img width="1920" height="1080" alt="Screenshot_20261117_090113" src="https://github.com/user-attachments/assets/a116654a-08b6-44be-a0dd-0aa48995dff0" />
+  
+  
+  
+  
+---------------------------------------------------------------
+
+
+
+EVIDENCIAS PLANTILLA LINUX (SESION 07)
+
+
+---------------------------------------------------------------
+
+
+<img width="578" height="437" alt="Captura de pantalla 2026-11-30 161910" src="https://github.com/user-attachments/assets/de46ba7d-af21-40c6-8545-b348f58111bd" />
+
+<img width="2491" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/f2ebf17c-6a95-4c70-9e7f-d7556988a6cc" />
+
+<img width="2485" height="1072" alt="imagen" src="https://github.com/user-attachments/assets/d1a65891-b8c9-4de9-8a89-291d0b7f8f24" />
+
+<img width="2493" height="1059" alt="imagen" src="https://github.com/user-attachments/assets/a919a4de-2e48-482d-b413-0b932ffd54f8" />
+
+<img width="2497" height="1090" alt="imagen" src="https://github.com/user-attachments/assets/46fc175e-c637-4a01-b275-ffddcf38d199" />
+
+<img width="1489" height="1033" alt="imagen" src="https://github.com/user-attachments/assets/f4929f7a-1bef-4e5f-a0fc-7f2d7c36194c" />
+
+<img width="1483" height="1057" alt="imagen" src="https://github.com/user-attachments/assets/9b66ac35-6fd7-4c6f-a957-c3dc5765a75b" />
+
+<img width="674" height="366" alt="Captura de pantalla 2026-11-30 192124" src="https://github.com/user-attachments/assets/3834c5c1-ea4b-41e5-8bbe-fb349f5b9ad9" />
+
+
+
+
+
+
+
 
 
 [Volver al indice](../README.md)
+
+
+
+
+
+
+
+

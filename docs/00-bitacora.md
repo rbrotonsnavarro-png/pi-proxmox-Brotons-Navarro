@@ -54,7 +54,17 @@ La bitacora es el registro cronologico del trabajo. Se anade una entrada al fina
 
 - **Objetivo:** Terminar la configuración de la base del nodo
 - **Acciones realizadas:** Se ha terminado la configuración de la base del nodo comprobando que se tiene una base estable antes de crear las máquinas
-- **Documentos o evidencias:** [Instalacion de proxmox](03-instalacion-proxmox.md) , [ficha inicial](00-ficha-inicial.md) y [evidencias](../evidencias).
+- **Documentos o evidencias:** [Instalacion de proxmox](03-instalacion-proxmox.md)  y [evidencias](../evidencias).
 - **Incidencias y solucion o estado pendiente:** Queda pendiente aportar mas evidencias de esta última sesión y completar así el github del apartado
 - **Siguiente paso:** Crear la plantilla linux
+[Volver al indice](../README.md)
+
+## Sesion 07 - 24/11/2026
+
+
+- **Objetivo:** Crear la plantilla Linux
+- **Acciones realizadas:** Se ha descargado la plantilla Debian 12 Standard y se ha creado el contenedor 900 (plantilla-debian) en vmbr1 con la IP temporal 192.168.56.50/24. Se ha configurado el reenvío IPv4 y el NAT en el nodo Proxmox para dar salida a Internet a la red interna. Después se ha actualizado Debian, se han instalado los paquetes necesarios (openssh-server, sudo, curl, vim, nano, rsync, acl y ca-certificates) y se ha configurado la zona horaria Europe/Madrid de forma manual
+- **Documentos o evidencias:** [Plantilla Linux](04-plantilla-linux.md) y [evidencias](../evidencias).
+- **Incidencias y solucion o estado pendiente:** El contenedor no tenía salida a Internet porque el reenvío IPv4 estaba desactivado y no existía ninguna regla NAT en Proxmox. Se activó net.ipv4.ip_forward y se añadieron las reglas de FORWARD y MASQUERADE, haciéndolas persistentes. Además, timedatectl falló por no poder activarse systemd-timedated en un LXC no privilegiado, y se resolvió creando el enlace simbólico a /etc/localtime. Queda pendiente crear el usuario adminlab, comprobar SSH, limpiar la plantilla, convertirla y crear los clones
+- **Siguiente paso:** Desplegar el servidor aso y el cliente linux
 [Volver al indice](../README.md)

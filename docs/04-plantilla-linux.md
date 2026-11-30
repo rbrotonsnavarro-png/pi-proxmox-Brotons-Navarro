@@ -72,7 +72,7 @@ También se han generado nuevos identificadores de máquina y nuevas claves SSH 
 
 
 ## Evidencias
-
+[evidencias](../evidencias)
 
 ## Conclusion
 La creación de una plantilla Debian permite reutilizar una configuración Linux común y reducir el tiempo necesario para desplegar nuevos contenedores. Además, el uso de clones independientes facilita la administración y las pruebas de los servicios del laboratorio

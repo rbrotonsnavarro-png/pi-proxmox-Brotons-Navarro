@@ -36,7 +36,7 @@ Virtualizado
 - [x] Inventario
 - [x] Diagrama de red
 - [x] Instalacion Proxmox
-- [ ] Plantilla Linux
+- [x] Plantilla Linux
 - [ ] VMs/LXC
 - [ ] Servicio ASO
 - [ ] Scripts Bash

@@ -7,16 +7,40 @@ Instalar proxmox y configurar la red
 
 Para Proxmox virtualizado
 
-    Abrir VirtualBox en tu equipo y registrar su version.
-    Crear una VM Linux de 64 bits para Proxmox con CPU, RAM y VDI del diseno.
-    Reservar recursos para el sistema anfitrion; no usar toda su RAM para la VM.
-    Configurar los adaptadores NAT y solo-anfitrion conforme al diseno local.
-    Con la VM apagada, habilitar virtualizacion anidada si esta disponible y necesitas VMs KVM internas; comprobar luego su funcionamiento real.
-    Montar la ISO autorizada e instalar Proxmox dentro del VDI, no sobre el host.
-    Configurar IP de gestion, hostname y DNS; abrir el panel desde el navegador del mismo equipo anfitrion.
-    Desplegar srv-aso y cli-linux dentro de Proxmox, no como dos VMs independientes de VirtualBox. Documentar la alternativa LXC si KVM anidado no esta disponible.
+-Abrir VirtualBox en tu equipo y registrar su version.  
+
+-Crear una VM Linux de 64 bits para Proxmox con CPU, RAM y VDI del diseno.  
+
+-Reservar recursos para el sistema anfitrion; no usar toda su RAM para la VM.  
+
+-Configurar los adaptadores NAT y solo-anfitrion conforme al diseno local. 
+
+-Con la VM apagada, habilitar virtualizacion anidada si esta disponible y necesitas VMs KVM internas; comprobar luego su funcionamiento real.  
+
+-Montar la ISO autorizada e instalar Proxmox dentro del VDI, no sobre el host. 
+
+-Configurar IP de gestion, hostname y DNS; abrir el panel desde el navegador del mismo equipo anfitrion.  
+
+-Desplegar srv-aso y cli-linux dentro de Proxmox, no como dos VMs independientes de VirtualBox. Documentar la alternativa LXC si KVM anidado no esta disponible.  
 
 ## Configuración base del nodo
+
+### Identificación de discos y volúmenes
+
+| Dispositivo | Tamaño | Tipo | Uso | Observaciones | VDI |
+|---|---|---|---|---|---|
+| sda | 80 GiB | Disco | VDI de la VM Proxmox | Único disco del nodo |
+| sda1 | 1 MiB | Partición | BIOS boot | |
+| sda2 | 512 MiB | Partición (vfat) | EFI | |
+| sda3 | 79,5 GiB | Partición LVM | Volumen físico del grupo pve | |
+| pve-swap | 4 GiB | LV lineal | Swap | |
+| pve-root | 30,87 GiB | LV lineal (ext4) | Sistema raíz / y almacenamiento local | 4,3 GiB usados (15 %) |
+| pve-data (thin pool) | 32,75 GiB | LV thin pool | Almacenamiento local-lvm | 8,53 % datos, 1,68 % metadatos |
+| Espacio libre en VG | 9,88 GiB | Sin asignar | Margen | |
+
+
+
+
 
 1. Almacenamiento local-lvm
 

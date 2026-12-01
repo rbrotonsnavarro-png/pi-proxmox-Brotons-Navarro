@@ -95,8 +95,8 @@ Solo existe la cuenta `root@pam`. No es una cuenta limitada: tiene control total
 
 | Elemento | CPU/vCPU | RAM | Disco o almacenamiento | Motivo del reparto |
 |---|---|---|---|---|
-| Anfitrión físico | 4 hilos | 8 GB (6 GB reservados) | VDI dinámico de hasta 80 GB | Margen para el sistema anfitrión y VirtualBox |
-| Nodo Proxmox (VM) | 2 vCPU | 2 GB | 80 GiB virtuales (VDI) | Gestionar el nodo con los invitados en marcha |
+| Anfitrión físico | 4 hilos | 8 GB (unos 5 GB libres para el anfitrión) | VDI dinámico de hasta 80 GB | Margen para el sistema anfitrión y VirtualBox |
+| Nodo Proxmox (VM) | 2 vCPU | 3 GB | 80 GiB virtuales (VDI) | Gestionar el nodo con los invitados en marcha |
 | srv-aso (901) | 1 núcleo | 1024 MB | 8 GiB (local-lvm) | Servicios ASO |
 | cli-linux (902) | 1 núcleo | 512 MB | 8 GiB (local-lvm) | Cliente de pruebas |
 | Plantilla (900), ISO, copias y margen | Sin CPU en uso | Sin RAM en uso | 8 GiB (local-lvm); local: ~24 GiB libres | Plantilla base y destino de copias |

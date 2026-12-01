@@ -8,8 +8,9 @@ No incluir credenciales ni datos personales. Guardar ISOs, discos y
 backups en el almacenamiento autorizado y documentar su ubicacion y las
 pruebas de recuperacion en docs/08-copias-restauracion.md.
 
+---------------
 EVIDENCIAS INSTALACION PROXMOX (SESION 05/06)
-
+---------------
 
 <img width="1270" height="867" alt="Screenshot_20261027_092430" src="https://github.com/user-attachments/assets/2b85a325-e102-4b43-ab90-94935ae2bb62" />
 
@@ -32,12 +33,7 @@ EVIDENCIAS INSTALACION PROXMOX (SESION 05/06)
   
   
 ---------------------------------------------------------------
-
-
-
 EVIDENCIAS PLANTILLA LINUX (SESION 08)
-
-
 ---------------------------------------------------------------
 
 
@@ -54,6 +50,10 @@ EVIDENCIAS PLANTILLA LINUX (SESION 08)
 <img width="1489" height="1033" alt="imagen" src="https://github.com/user-attachments/assets/f4929f7a-1bef-4e5f-a0fc-7f2d7c36194c" />
 
 <img width="1483" height="1057" alt="imagen" src="https://github.com/user-attachments/assets/9b66ac35-6fd7-4c6f-a957-c3dc5765a75b" />
+
+------------
+CAPTURA DE COMPROBACIÓN SSH CON UNA MAQUINA ANFITRION
+------------
 
 <img width="674" height="366" alt="Captura de pantalla 2026-11-30 192124" src="https://github.com/user-attachments/assets/3834c5c1-ea4b-41e5-8bbe-fb349f5b9ad9" />
 

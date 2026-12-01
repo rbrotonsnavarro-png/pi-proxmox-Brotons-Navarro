@@ -9,7 +9,7 @@ backups en el almacenamiento autorizado y documentar su ubicacion y las
 pruebas de recuperacion en docs/08-copias-restauracion.md.
 
 ---------------
-EVIDENCIAS INSTALACION PROXMOX (SESION 05/06)
+EVIDENCIAS INSTALACION PROXMOX (SESION 05/06/07)
 ---------------
 
 <img width="1270" height="867" alt="Screenshot_20261027_092430" src="https://github.com/user-attachments/assets/2b85a325-e102-4b43-ab90-94935ae2bb62" />
@@ -29,8 +29,42 @@ EVIDENCIAS INSTALACION PROXMOX (SESION 05/06)
 
 <img width="1920" height="1080" alt="Screenshot_20261117_090113" src="https://github.com/user-attachments/assets/a116654a-08b6-44be-a0dd-0aa48995dff0" />
   
-  
-  
+ <img width="648" height="447" alt="imagen" src="https://github.com/user-attachments/assets/55f3bff0-9174-446a-9d28-0f2bfe66a3d2" />
+ 
+<img width="651" height="382" alt="imagen" src="https://github.com/user-attachments/assets/27f37a7c-1e49-4004-ae1f-11ca42c9acb0" />
+
+<img width="646" height="442" alt="imagen" src="https://github.com/user-attachments/assets/feedb33c-689b-4587-99a1-1a75875fa550" />
+
+<img width="651" height="426" alt="imagen" src="https://github.com/user-attachments/assets/455aed93-f7a7-444a-8285-920fb53848a6" />
+
+<img width="654" height="364" alt="imagen" src="https://github.com/user-attachments/assets/0e6c785f-026b-43c6-a5a9-837586bb22d9" />
+
+<img width="646" height="447" alt="imagen" src="https://github.com/user-attachments/assets/5ba4cc4c-12ae-49c4-bd21-26fb4b31140c" />
+
+<img width="655" height="445" alt="imagen" src="https://github.com/user-attachments/assets/601d6db4-dff7-475a-a3cd-c383ebf6855c" />
+
+<img width="649" height="402" alt="imagen" src="https://github.com/user-attachments/assets/0b19a206-a832-4963-bb79-22a610314afd" />
+
+<img width="657" height="409" alt="imagen" src="https://github.com/user-attachments/assets/bd56eebc-6b47-4cb1-b75e-f9668e977414" />
+
+<img width="655" height="414" alt="imagen" src="https://github.com/user-attachments/assets/0766b59f-5abb-49c4-964c-f578cac52161" />
+
+<img width="652" height="289" alt="imagen" src="https://github.com/user-attachments/assets/f31ea6e2-2c6c-407c-9aab-7d30e33588b6" />
+
+<img width="649" height="333" alt="imagen" src="https://github.com/user-attachments/assets/92db5b76-51d7-4f8b-a98c-df60fa2c302f" />
+
+<img width="655" height="370" alt="imagen" src="https://github.com/user-attachments/assets/9881deed-0ddb-412e-ac8e-a5440b0407e7" />
+
+<img width="658" height="378" alt="imagen" src="https://github.com/user-attachments/assets/36d4ce76-eeb3-45c8-9ce5-b671172c1cb4" />
+
+<img width="655" height="382" alt="imagen" src="https://github.com/user-attachments/assets/195bf882-1d04-4d59-a265-83d557cd37b5" />
+
+<img width="654" height="378" alt="imagen" src="https://github.com/user-attachments/assets/baa2d420-99ed-4e10-8357-e9ff41bbc719" />
+
+
+
+
+
   
 ---------------------------------------------------------------
 EVIDENCIAS PLANTILLA LINUX (SESION 08)

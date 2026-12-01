@@ -169,17 +169,87 @@ El diseño completo se encuentra en:
 
 ## Instalacion y configuracion de Proxmox
 
-Se ha instalado Proxmox dentro de una máquina virtual de VirtualBox, utilizando una imagen ISO y configurando previamente los adaptadores de red.
+Se ha instalado Proxmox VE 9.2 dentro de una máquina virtual de VirtualBox, utilizando una imagen ISO y configurando previamente los adaptadores de red. Se realizó una segunda instalación siguiendo las indicaciones del profesor para mejorar la configuración inicial. Después se terminó la configuración base del nodo y se comprobó que el entorno es estable antes de crear los contenedores.
 
-Durante la instalación se ha establecido el nombre del nodo pve-brotons y se han configurado las interfaces de red vmbr0 y vmbr1 siguiendo el diseño realizado anteriormente.
+### Recursos de la máquina virtual
 
-También se ha revisado la configuración de los almacenamientos disponibles:
+<table>
+  <thead>
+    <tr>
+      <th>Recurso</th>
+      <th>Configuración</th>
+      <th>Motivo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CPU</td>
+      <td>2 procesadores</td>
+      <td>El equipo físico tiene 4 hilos; se reserva la mitad para el anfitrión</td>
+    </tr>
+    <tr>
+      <td>Memoria</td>
+      <td>3 GB (inicialmente 2 GB)</td>
+      <td>Con 2 GB y los dos contenedores en reposo quedaban solo 453 MiB disponibles; con 3 GB quedan 1,5 GiB</td>
+    </tr>
+    <tr>
+      <td>Disco del sistema</td>
+      <td>VDI de 80 GB, reserva dinámica (7,93 GB ocupados)</td>
+      <td>Crece en el anfitrión solo según el uso real</td>
+    </tr>
+    <tr>
+      <td>Disco de copias</td>
+      <td>VDI de 20 GB, reserva dinámica</td>
+      <td>Separar las copias del disco del sistema</td>
+    </tr>
+  </tbody>
+</table>
+
+### Red
+
+El nodo tiene dos interfaces relacionadas con los adaptadores de VirtualBox:
+
+<table>
+  <thead>
+    <tr>
+      <th>Interfaz</th>
+      <th>Adaptador VirtualBox</th>
+      <th>Bridge</th>
+      <th>Configuración</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>nic0</td>
+      <td>Adaptador 1: NAT</td>
+      <td>vmbr0</td>
+      <td>10.0.2.15/24, gateway 10.0.2.2</td>
+    </tr>
+    <tr>
+      <td>nic1</td>
+      <td>Adaptador 2: solo anfitrión (vboxnet0)</td>
+      <td>vmbr1</td>
+      <td>192.168.56.10/24, sin gateway</td>
+    </tr>
+  </tbody>
+</table>
+
+El DNS utilizado es 10.0.2.3. Para que los contenedores de la red 192.168.56.0/24 tengan salida a Internet, el nodo actúa como router: se activó el reenvío IPv4 (net.ipv4.ip_forward=1, en /etc/sysctl.d/99-ip-forward.conf) y se añadió una regla MASQUERADE por vmbr0, guardada con iptables-persistent en /etc/iptables/rules.v4. Ambas configuraciones están en archivos, por lo que se conservan tras reiniciar.
+
+Se comprobó que el panel es accesible desde el anfitrión por el puerto 8006 y que apt update descarga los índices de Debian, lo que confirma la salida a Internet y la resolución DNS. Las pruebas con ping no reciben respuesta, probablemente porque el NAT de VirtualBox no devuelve ICMP. Los repositorios enterprise de Proxmox devuelven un error 401 por no disponer de suscripción.
+
+### Discos y almacenamientos
+
+El nodo tiene dos discos virtuales. sda (80 GiB) contiene el sistema y el grupo de volúmenes LVM pve, y sdb (20 GiB) se añadió como ampliación para las copias.
 
 <table>
   <thead>
     <tr>
       <th>Almacenamiento</th>
       <th>Tipo</th>
+      <th>Ruta o pool</th>
+      <th>Disco</th>
+      <th>Contenido</th>
       <th>Capacidad</th>
     </tr>
   </thead>
@@ -187,26 +257,59 @@ También se ha revisado la configuración de los almacenamientos disponibles:
     <tr>
       <td>local</td>
       <td>Directorio</td>
+      <td>/var/lib/vz (en pve-root)</td>
+      <td>sda</td>
+      <td>Respaldo, importar, imágenes ISO, plantillas de contenedor</td>
       <td>30,2 GiB</td>
     </tr>
     <tr>
       <td>local-lvm</td>
       <td>LVM-Thin</td>
+      <td>Grupo pve, thin pool data</td>
+      <td>sda</td>
+      <td>Imágenes de disco, contenedores</td>
       <td>32,7 GiB</td>
+    </tr>
+    <tr>
+      <td>copias-pi</td>
+      <td>Directorio</td>
+      <td>/var/lib/pi-backups (en pve-root)</td>
+      <td>sda</td>
+      <td>Respaldo</td>
+      <td>30,2 GiB (compartido con local)</td>
+    </tr>
+    <tr>
+      <td>copias-disco</td>
+      <td>Directorio (ext4)</td>
+      <td>/mnt/pve/copias-disco</td>
+      <td>sdb</td>
+      <td>Respaldo</td>
+      <td>19 GiB</td>
     </tr>
   </tbody>
 </table>
 
-El almacenamiento local utiliza el directorio /var/lib/vz, mientras que local-lvm utiliza el grupo de volúmenes pve y el Thin Pool data.
+local y copias-pi comparten el sistema de archivos pve-root, por lo que no son almacenamientos independientes. local-lvm es un thin pool de volúmenes de bloque y no admite archivos como una ISO, que solo se pueden guardar en local. Los tres contenedores (8 GiB cada uno) suman 24 GiB asignados sobre el thin pool, de los que solo ocupan unos 3 GiB reales.
 
-Se ha realizado una segunda instalación siguiendo las indicaciones del profesor para mejorar la configuración inicial. Posteriormente, se ha terminado la configuración base del nodo y se ha comprobado que el entorno se encuentra preparado para continuar con la creación de máquinas virtuales.
+### Cuentas y permisos
+
+Solo existe la cuenta root@pam, que tiene acceso total al nodo, sin segundo factor y sin fecha de caducidad. La lista de permisos está vacía, no hay grupos y solo existen los roles predefinidos de Proxmox.
+
+### Limitaciones
+
+Los dos discos virtuales están en el mismo disco físico del equipo anfitrión, por lo que un fallo de ese disco afectaría al laboratorio y a sus copias a la vez. El almacenamiento copias-disco separa las copias del disco del sistema dentro del nodo, pero no protege frente a la pérdida del ordenador anfitrión.
 
 Los comandos utilizados para comprobar la configuración han sido:
 
 hostnamectl
 ip -br addr
+ip route
 pveversion
 df -h
+lsblk
+pvesm status
+pvs, vgs, lvs
+free -h
 nano /etc/network/interfaces
 ifreload
 

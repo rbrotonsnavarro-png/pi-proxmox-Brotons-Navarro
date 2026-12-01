@@ -39,7 +39,16 @@ Para Proxmox virtualizado
 | Espacio libre en VG | 9,88 GiB | Sin asignar | Margen | |
 
 
+### Ampliación: segundo disco virtual
 
+Se añadió a la VM de Proxmox un segundo disco virtual (`pve-datos.vdi`, 20 GiB, reserva dinámica) para separar el almacenamiento de copias del disco del sistema. Antes del cambio `lsblk` solo mostraba `sda`; después apareció `sdb` (20 GiB, sin particiones). Se creó un sistema de archivos ext4 desde Nodo → Discos → Directorio, que quedó montado en `/mnt/pve/copias-disco` y registrado como almacenamiento `copias-disco` con contenido *Respaldo*, limitado al nodo y sin compartir.
+
+| Dispositivo | Tamaño | Sistema de archivos | Montaje | VDI |
+|---|---|---|---|---|
+| sda | 80 GiB | LVM (grupo pve) | / y thin pool | Proxmox mejora.vdi |
+| sdb1 | 20 GiB | ext4 | /mnt/pve/copias-disco | pve-datos.vdi |
+
+Limitación: ambos VDI están en el mismo disco físico del anfitrión. El ejercicio separa el almacenamiento dentro del nodo, pero no protege frente a la pérdida del ordenador anfitrión.
 
 
 1. Almacenamiento local-lvm

@@ -62,11 +62,44 @@ Para Proxmox virtualizado
   -Este almacenamiento está destinado principalmente a los discos virtuales de las máquinas y los contenedores.
 
 
-| Almacenamiento | Capacidad | Utilizado | Disponible |
-|---|---|---|---|
-|local    | 30,2 GiB | 	4,2 GiB | 24,6 GiB |
-|local-lvm| 32,7 GiB |	0 GiB	| 32,7 GiB |
+| Almacenamiento | Backend | Ruta o pool real | Disco que lo sostiene | Contenido habilitado | Espacio disponible |
+|---|---|---|---|---|---|
+| local | Directory | /var/lib/vz (en pve-root) | sda (Proxmox mejora.vdi) | Respaldo, Importar, Imagen ISO, Plantilla de contenedor | 24,4 GiB de 30,2 GiB |
+| local-lvm | LVM-thin | Grupo pve, thin pool data | sda (Proxmox mejora.vdi) | Imagen del disco, Contenedor | 29,9 GiB de 32,7 GiB |
+| copias-pi | Directory | /var/lib/pi-backups (en pve-root) | sda (Proxmox mejora.vdi) | Respaldo | 24,4 GiB de 30,2 GiB |
 
+
+
+### Relación de interfaces con el diseño
+
+| Interfaz | Adaptador VirtualBox | MAC | Configuración | Función |
+|---|---|---|---|---|
+| nic0 | Adaptador 1: NAT | 08:00:27:F4:63:16 | Puerto de vmbr0 | Salida al exterior |
+| nic1 | Adaptador 2: solo anfitrión (vboxnet0) | 08:00:27:A1:8C:FB | Puerto de vmbr1 | Administración y red interna |
+| vmbr0 | - | - | 10.0.2.15/24, gateway 10.0.2.2 | Salida al exterior |
+| vmbr1 | - | - | 192.168.56.10/24, sin gateway | Gestión e invitados |
+
+El DNS de referencia es 10.0.2.3. El nodo reenvía tráfico (net.ipv4.ip_forward = 1) y aplica NAT (MASQUERADE) a la red 192.168.56.0/24 por vmbr0.
+
+**Comprobaciones:** el panel es accesible desde el anfitrión en https://192.168.56.10:8006. apt update descarga los índices de Debian, por lo que hay salida a Internet y resolución DNS.
+
+### Cuentas de administración del nodo
+
+| Cuenta | Dónde se utiliza | Rol o permisos | Ámbito | Para qué la necesito |
+|---|---|---|---|---|
+| root@pam | Panel de Proxmox y consola del nodo | Superusuario (acceso total implícito, sin asignación en la lista de permisos) | Todo el nodo | Preparación, configuración y recuperación del nodo |
+
+Solo existe la cuenta `root@pam`. No es una cuenta limitada: tiene control total sobre el nodo, sin segundo factor de autenticación y sin fecha de caducidad. La pestaña de permisos está vacía, no hay grupos y solo existen los roles predefinidos. Las cuentas de los invitados (por ejemplo `adminlab`) son independientes de las del panel de Proxmox.
+
+### Reparto de recursos
+
+| Elemento | CPU/vCPU | RAM | Disco o almacenamiento | Motivo del reparto |
+|---|---|---|---|---|
+| Anfitrión físico | 4 hilos | 8 GB (6 GB reservados) | VDI dinámico de hasta 80 GB | Margen para el sistema anfitrión y VirtualBox |
+| Nodo Proxmox (VM) | 2 vCPU | 2 GB | 80 GiB virtuales (VDI) | Gestionar el nodo con los invitados en marcha |
+| srv-aso (901) | 1 núcleo | 1024 MB | 8 GiB (local-lvm) | Servicios ASO |
+| cli-linux (902) | 1 núcleo | 512 MB | 8 GiB (local-lvm) | Cliente de pruebas |
+| Plantilla (900), ISO, copias y margen | Sin CPU en uso | Sin RAM en uso | 8 GiB (local-lvm); local: ~24 GiB libres | Plantilla base y destino de copias |
 
 ## Comandos usados
 

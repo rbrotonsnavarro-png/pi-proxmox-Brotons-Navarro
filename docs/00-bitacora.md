@@ -53,7 +53,7 @@ La bitacora es el registro cronologico del trabajo. Se anade una entrada al fina
 
 
 - **Objetivo:** Continuar la configuración de la base del nodo
-- **Acciones realizadas:** hemos continuado con la configuración del nodo 
+- **Acciones realizadas:** hemos continuado con la configuración del nodo. Se ha verificado la versión, el nombre del nodo, las direcciones IP y el espacio en disco con pveversion, hostnamectl, ip -br addr y df -h. Se han revisado los almacenamientos local (directorio, 30,2 GiB) y local-lvm (LVM-thin, 32,7 GiB) y se ha confirmado la conectividad del nodo.
 - **Documentos o evidencias:** [Instalacion de proxmox](03-instalacion-proxmox.md)  y [evidencias](../evidencias).
 - **Incidencias y solucion o estado pendiente:** Queda pendiente aportar mas evidencias de esta última sesión y completar así el github del apartado
 - **Siguiente paso:** Crear la plantilla linux
@@ -63,7 +63,7 @@ La bitacora es el registro cronologico del trabajo. Se anade una entrada al fina
 
 
 - **Objetivo:** Terminar la configuración de la base del nodo
-- **Acciones realizadas:** Se ha terminado la configuración de la base del nodo comprobando que se tiene una base estable antes de crear las máquinas
+- **Acciones realizadas:** Se ha terminado la configuración de la base del nodo comprobando que se tiene una base estable antes de crear las máquinas. Se ha identificado el disco del nodo (sda, 80 GiB, LVM) y se han relacionado los almacenamientos local, local-lvm y copias-pi con su ruta, contenido y disco. Se han comprobado las interfaces vmbr0 y vmbr1 frente al diseño y los adaptadores de VirtualBox, junto con el reenvío IPv4 y el NAT persistentes. Se han revisado las cuentas, grupos y roles del panel (solo existe root@pam). Se ha ajustado el reparto de recursos subiendo la RAM de la VM de Proxmox de 2 a 3 GB, y se ha añadido un segundo disco virtual de 20 GiB como almacenamiento copias-disco.
 - **Documentos o evidencias:** [Instalacion de proxmox](03-instalacion-proxmox.md)  y [evidencias](../evidencias).
 - **Siguiente paso:** Crear la plantilla linux
 [Volver al indice](../README.md)

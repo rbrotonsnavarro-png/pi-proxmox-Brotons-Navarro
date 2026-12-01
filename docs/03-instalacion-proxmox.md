@@ -110,15 +110,6 @@ Solo existe la cuenta `root@pam`. No es una cuenta limitada: tiene control total
 | cli-linux (902) | 1 núcleo | 512 MB | 8 GiB (local-lvm) | Cliente de pruebas |
 | Plantilla (900), ISO, copias y margen | Sin CPU en uso | Sin RAM en uso | 8 GiB (local-lvm); local: ~24 GiB libres | Plantilla base y destino de copias |
 
-## Comandos usados
-
-```bash
-hostnamectl   
-ip -br addr    
-pveversion df -h
-nano /etc/network/interfaces
-ifreload
-```
 
 ## Evidencias
 

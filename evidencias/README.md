@@ -35,7 +35,7 @@ EVIDENCIAS INSTALACION PROXMOX (SESION 05/06)
 
 
 
-EVIDENCIAS PLANTILLA LINUX (SESION 07)
+EVIDENCIAS PLANTILLA LINUX (SESION 08)
 
 
 ---------------------------------------------------------------
